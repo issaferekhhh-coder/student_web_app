@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="container mt-5">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">School System</a>
+    <a class="btn btn-outline-light" href="/logout">Logout</a>
+  </div>
+</nav>
+
+<h1 class="text-center mb-5">School Dashboard</h1>
+
+<div class="row text-center">
+
+    <div class="col-md-6">
+        <div class="card p-4 shadow">
+            <h3>Total Students</h3>
+            <h1>{{ total_students }}</h1>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4 shadow">
+            <h3>Actions</h3>
+            <a href="/students" class="btn btn-primary mt-2">View Students</a>
+            <a href="/add" class="btn btn-success mt-2">Add Student</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

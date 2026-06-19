@@ -1,15 +1,21 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, redirect, session
 from werkzeug.security import check_password_hash, generate_password_hash
 from school import SchoolManager
 
+# تحميل المتغيرات من ملف .env
+load_dotenv()
+
 app = Flask(__name__)
-app.secret_key = "mysecretkey123"
+
+# جلب الإعدادات من ملف .env
+app.secret_key = os.getenv("SECRET_KEY")
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME")
+# نقوم بتوليد الهاش بناءً على كلمة السر الموجودة في .env
+ADMIN_PASSWORD_HASH = generate_password_hash(os.getenv("ADMIN_PASSWORD"))
 
 manager = SchoolManager()
-
-ADMIN_USERNAME = "admin"
-ADMIN_PASSWORD_HASH = generate_password_hash("hesoyam")
-
 
 # ---------------- LOGIN ----------------
 @app.route("/login", methods=["GET", "POST"])
